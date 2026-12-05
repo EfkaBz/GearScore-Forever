@@ -119,3 +119,7 @@ L["Cancel"] = "Annuler"
 L["a new version is available on CurseForge (v%s, you have v%s)."] = "une nouvelle version est disponible sur CurseForge (v%s, vous avez la v%s)."
 L["version %s - new version alert: %s"] = "version %s - alerte de nouvelle version : %s"
 L["  /gs version [on|off]  - version and new version alert"] = "  /gs version [on|off]  - version et alerte de nouvelle version"
+
+-- Page dans les options du jeu
+L["All settings are in the addon window. You can also open it with /gs config."] = "Tous les réglages sont dans la fenêtre de l'addon. Vous pouvez aussi l'ouvrir avec /gs config."
+L["Open options"] = "Ouvrir les options"

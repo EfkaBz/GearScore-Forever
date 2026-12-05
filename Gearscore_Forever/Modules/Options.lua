@@ -320,6 +320,67 @@ function NS.UpdateMinimap()
 end
 
 -- =========================================================
+-- PAGE DANS LES OPTIONS DU JEU (Échap > Options > AddOns)
+-- =========================================================
+-- Les réglages restent dans la fenêtre de l'addon : la page présente
+-- l'addon et l'ouvre.
+
+local function CloseGameSettings()
+  if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
+  if InterfaceOptionsFrame and InterfaceOptionsFrame:IsShown() then HideUIPanel(InterfaceOptionsFrame) end
+  if GameMenuFrame and GameMenuFrame:IsShown() then HideUIPanel(GameMenuFrame) end
+end
+
+function NS.OpenOptions()
+  panel = panel or CreatePanel()
+  if not panel:IsShown() then S.Toggle(panel) end
+end
+
+local function BuildSettingsPage(page)
+  S.ApplyTheme(NS.DB().theme) -- les boutons suivent le thème choisi
+
+  local icon = page:CreateTexture(nil, "ARTWORK")
+  icon:SetSize(40, 40)
+  icon:SetPoint("TOPLEFT", 16, -16)
+  icon:SetTexture(ICON)
+
+  local title = S.Text(page, 18, "title")
+  title:SetPoint("LEFT", icon, "RIGHT", 12, 4)
+  title:SetText("GearScore (Forever)")
+
+  local version = S.Text(page, 12, "muted")
+  version:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -3)
+  version:SetText("v" .. (NS.VERSION or "?"))
+
+  local hint = S.Text(page, 13)
+  hint:SetPoint("TOPLEFT", icon, "BOTTOMLEFT", 0, -18)
+  hint:SetPoint("RIGHT", page, "RIGHT", -16, 0)
+  hint:SetText(L["All settings are in the addon window. You can also open it with /gs config."])
+
+  local open = S.Button(page, L["Open options"], 200, function()
+    CloseGameSettings()
+    NS.OpenOptions()
+  end, true)
+  open:SetPoint("TOPLEFT", hint, "BOTTOMLEFT", 0, -14)
+end
+
+local function RegisterSettingsPage()
+  local page = CreateFrame("Frame")
+  page.name = "GearScore (Forever)"
+  -- construite au premier affichage : thème et langue sont alors chargés
+  page:SetScript("OnShow", function(self)
+    if not self.built then self.built = true; BuildSettingsPage(self) end
+  end)
+  if Settings and Settings.RegisterCanvasLayoutCategory then
+    local category = Settings.RegisterCanvasLayoutCategory(page, page.name)
+    Settings.RegisterAddOnCategory(category)
+  elseif InterfaceOptions_AddCategory then
+    InterfaceOptions_AddCategory(page)
+  end
+end
+RegisterSettingsPage()
+
+-- =========================================================
 -- MENU DES ADDONS DU JEU
 -- =========================================================
 -- Entrée dans le menu natif des addons (bouton en haut à droite de la
