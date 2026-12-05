@@ -1,0 +1,121 @@
+-- esES.lua - GearScore (Forever) : Español (aussi utilisé par les clients esMX)
+
+local _, NS = ...
+local L = NS.LOCALES.esES
+
+-- Qualité du score
+L["Mythic"] = "Mítico"
+L["Legendary"] = "Legendario"
+L["Epic"] = "Épico"
+L["Superior"] = "Raro"
+L["Uncommon"] = "Poco común"
+L["Common"] = "Común"
+L["Poor"] = "Pobre"
+
+-- Infobulles
+L["GearScore (hunter)"] = "GearScore (cazador)"
+
+-- Chat et commandes
+L["v%s loaded. Type /gs for help."] = "v%s cargado. Escribe /gs para ver la ayuda."
+L["%s: %s (%s) - avg iLvl %d"] = "%s: %s (%s) - iLvl medio %d"
+L["v%s - commands:"] = "v%s - comandos:"
+L["  /gs  - your GearScore"] = "  /gs  - tu GearScore"
+L["  /gs target  - inspect and show your target's GearScore"] = "  /gs target  - inspecciona tu objetivo y muestra su GearScore"
+L["  /gs group (party, raid)  - known GearScores of party / raid members"] = "  /gs group (party, raid)  - GearScores conocidos del grupo / la banda"
+L["  /gs config  - open the options window"] = "  /gs config  - abre la ventana de opciones"
+L["  /gs options  - show option states"] = "  /gs options  - muestra el estado de las opciones"
+L["  /gs <option>  - toggle: "] = "  /gs <option>  - activa / desactiva: "
+L["You are not in a group."] = "No estás en un grupo."
+L["Group GearScore:"] = "GearScore del grupo:"
+L["  %d member(s) not inspected yet: mouse over them while in range."] = "  %d miembro(s) aún sin inspeccionar: pasa el ratón sobre ellos estando a su alcance."
+L["enabled"] = "activado"
+L["disabled"] = "desactivado"
+L["Target a player."] = "Selecciona a un jugador."
+L["Cannot inspect (out of range, in combat or too soon)."] = "No se puede inspeccionar (fuera de alcance, en combate o demasiado pronto)."
+L["  Automatic color bracket: %d points (best GS seen: %d)"] = "  Tramo de color automático: %d puntos (mejor GS visto: %d)"
+
+-- Options
+L["GearScore in item tooltips"] = "GearScore en la descripción de los objetos"
+L["GearScore in player tooltips"] = "GearScore en la descripción de los jugadores"
+L["Average item level"] = "Nivel de objeto medio"
+L["Auto-inspect on mouseover"] = "Inspección automática al pasar el ratón"
+L["GearScore on character sheet"] = "GearScore en la ventana de personaje"
+L["GearScore on inspect window"] = "GearScore en la ventana de inspección"
+L["Enchants next to equipment slots"] = "Encantamientos junto a las casillas de equipo"
+L["Minimap button"] = "Botón del minimapa"
+
+L["Tooltips"] = "Descripciones"
+L["Character & inspect"] = "Personaje e inspección"
+L["Interface"] = "Interfaz"
+L["Score of the item under the mouse"] = "Puntuación del objeto bajo el ratón"
+L["Item level in item tooltips"] = "Nivel de objeto en la descripción de los objetos"
+L["Item level of the item under the mouse"] = "Nivel del objeto bajo el ratón"
+L["Item Level"] = "Nivel de objeto"
+L["GS with iLvl below it on your character sheet"] = "GS con el iLvl debajo en la ventana de personaje"
+L["GS with iLvl below it in the inspect window"] = "GS con el iLvl debajo en la ventana de inspección"
+L["Score of players you mouse over"] = "Puntuación de los jugadores bajo el ratón"
+L["Average item level next to the score"] = "Nivel de objeto medio junto a la puntuación"
+L["Main talent tree and points per tree (Fire 0/48/3)"] = "Rama principal y puntos por rama (Fuego 0/48/3)"
+L["Talent spec in player tooltips"] = "Especialización en la descripción de los jugadores"
+L["Inspect players automatically on mouseover"] = "Inspecciona automáticamente a los jugadores bajo el ratón"
+L["GS and iLvl under your character model"] = "GS e iLvl bajo tu personaje"
+L["GS and iLvl in the inspect window"] = "GS e iLvl en la ventana de inspección"
+L["Enchant name next to each equipment slot"] = "Nombre del encantamiento junto a cada casilla de equipo"
+L["Show the minimap button"] = "Muestra el botón del minimapa"
+
+-- Talents
+L["Talents button on inspect window"] = "Botón de talentos en la ventana de inspección"
+L["Opens the full talent trees of the inspected player"] = "Abre las ramas de talentos completas del jugador inspeccionado"
+L["  /gs talents  - talents of your target (yours without a target)"] = "  /gs talents  - talentos de tu objetivo (los tuyos sin objetivo)"
+L["Talents"] = "Talentos"
+L["%s: %d points"] = "%s: %d puntos"
+L["Rank %d/%d"] = "Rango %d/%d"
+L["%d points"] = "%d puntos"
+L["Level %d"] = "Nivel %d"
+L["Reading talents..."] = "Leyendo talentos..."
+L["Talents unavailable (out of range?)."] = "Talentos no disponibles (¿fuera de alcance?)."
+L["Tree"] = "Rama"
+L["Arms"] = "Armas"
+L["Fury"] = "Furia"
+L["Protection"] = "Protección"
+L["Holy"] = "Sagrado"
+L["Retribution"] = "Reprensión"
+L["Beast Mastery"] = "Dominio de bestias"
+L["Marksmanship"] = "Puntería"
+L["Survival"] = "Supervivencia"
+L["Assassination"] = "Asesinato"
+L["Combat"] = "Combate"
+L["Subtlety"] = "Sutileza"
+L["Discipline"] = "Disciplina"
+L["Shadow"] = "Sombra"
+L["Elemental"] = "Elemental"
+L["Enhancement"] = "Mejora"
+L["Restoration"] = "Restauración"
+L["Arcane"] = "Arcano"
+L["Fire"] = "Fuego"
+L["Frost"] = "Escarcha"
+L["Affliction"] = "Aflicción"
+L["Demonology"] = "Demonología"
+L["Destruction"] = "Destrucción"
+L["Balance"] = "Equilibrio"
+L["Feral Combat"] = "Combate feral"
+
+-- Bouton de la minicarte
+L["Click: options"] = "Clic: opciones"
+L["Drag: move"] = "Arrastrar: mover"
+
+-- Choix de la langue
+L["Language"] = "Idioma"
+L["Automatic"] = "Automático"
+L["The interface will reload to apply the language."] = "La interfaz se recargará para aplicar el idioma."
+L["Reload"] = "Recargar"
+
+-- Choix du thème
+L["Default"] = "Predeterminado"
+L["The interface will reload to apply the theme."] = "La interfaz se recargará para aplicar el tema."
+L["Cancel"] = "Cancelar"
+
+-- Alerte de nouvelle version
+L["a new version is available on CurseForge (v%s, you have v%s)."] = "hay una nueva versión disponible en CurseForge (v%s, tienes la v%s)."
+L["version %s - new version alert: %s"] = "versión %s - aviso de nueva versión: %s"
+L["  /gs version [on|off]  - version and new version alert"] = "  /gs version [on|off]  - versión y aviso de nueva versión"

@@ -43,6 +43,7 @@ local function Help()
   print(L["  /gs talents  - talents of your target (yours without a target)"])
   print(L["  /gs config  - open the options window"])
   print(L["  /gs options  - show option states"])
+  print(L["  /gs version [on|off]  - version and new version alert"])
   print(L["  /gs <option>  - toggle: "] .. table.concat(OPTION_ORDER, ", "))
 end
 
@@ -117,6 +118,8 @@ SlashCmdList.GEARSCOREFOREVER = function(msg)
     end
     print(string.format(L["  Automatic color bracket: %d points (best GS seen: %d)"],
       NS.GetBracket(), tonumber(db.maxScoreSeen) or 0))
+  elseif cmd:match("^version") then
+    NS.VersionCommand(cmd:match("^version%s+(%S+)"))
   elseif cmd == "config" or cmd == "menu" then
     NS.ToggleOptions()
   elseif cmd == "debug" then

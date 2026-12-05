@@ -1,14 +1,33 @@
 ## Interface: 16001
 ## Title: GearScore (Forever)
 ## Author: Daeler
-## Version: 1.3.2
+## Version: 1.4.0
 ## Notes: GearScore façon Classic / TBC Classic pour World of Warcraft: Forever, avec les talents complets des joueurs inspectés
 ## SavedVariables: GearscoreForeverDB
 ## IconTexture: Interface\AddOns\Gearscore_Forever\Media\icon.tga
 ## X-Category: Inventory
 ## Category: Daeler Addons
+## Notes-frFR: GearScore façon Classic / TBC Classic pour World of Warcraft: Forever, avec les talents complets des joueurs inspectés
+## Notes-deDE: GearScore im Stil von Classic / TBC Classic für World of Warcraft: Forever, mit den vollständigen Talenten betrachteter Spieler
+## Notes-esES: GearScore al estilo de Classic / TBC Classic para World of Warcraft: Forever, con los talentos completos de los jugadores inspeccionados
+## Notes-esMX: GearScore al estilo de Classic / TBC Classic para World of Warcraft: Forever, con los talentos completos de los jugadores inspeccionados
+## Notes-itIT: GearScore in stile Classic / TBC Classic per World of Warcraft: Forever, con i talenti completi dei giocatori ispezionati
+## Notes-ptBR: GearScore no estilo Classic / TBC Classic para World of Warcraft: Forever, com os talentos completos dos jogadores inspecionados
+## Notes-ruRU: GearScore в стиле Classic / TBC Classic для World of Warcraft: Forever, с полными талантами осматриваемых игроков
+## Notes-koKR: World of Warcraft: Forever용 Classic / TBC Classic 스타일 GearScore, 살펴본 플레이어의 전체 특성 포함
+## Notes-zhCN: 适用于 World of Warcraft: Forever 的经典旧世 / TBC 经典风格 GearScore，可查看被观察玩家的完整天赋
+## Notes-zhTW: 適用於 World of Warcraft: Forever 的經典版 / TBC 經典版風格 GearScore，可查看被觀察玩家的完整天賦
 
-Locales.lua
+Locales\Locales.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
 Core\Core.lua
 Core\Skin.lua
 
@@ -18,5 +37,6 @@ Modules\Tooltips.lua
 Modules\PaperDoll.lua
 Modules\Enchants.lua
 Modules\Talents.lua
+Modules\Version.lua
 Modules\Commands.lua
 Modules\Options.lua

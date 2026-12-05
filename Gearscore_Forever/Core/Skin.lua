@@ -171,17 +171,35 @@ end
 -- =========================================================
 -- POLICE ET TEXTE
 -- =========================================================
+-- Police du jeu de la langue choisie : une langue forcée dans les options peut
+-- demander un autre alphabet que celui du client (NS.FontPath).
 local fonts = {}
 
 function S.Font(size)
   if not fonts[size] then
     local f = CreateFont("GearscoreForeverFont" .. size)
-    f:SetFont(STANDARD_TEXT_FONT, size, "")
+    f:SetFont(NS.FontPath(), size, "")
     f:SetShadowColor(0, 0, 0, 0.8)
     f:SetShadowOffset(1, -1)
     fonts[size] = f
   end
   return fonts[size]
+end
+
+-- Copie d'un objet police (couleur et ombre comprises) avec un autre fichier
+-- de police : pour écrire le nom d'une langue dans son propre alphabet.
+local fontCopies, fontCount = {}, 0
+function S.FontWithFile(base, path)
+  local _, size, flags = base:GetFont()
+  local key = tostring(base) .. path
+  if not fontCopies[key] then
+    fontCount = fontCount + 1
+    local f = CreateFont("GearscoreForeverFontCopy" .. fontCount)
+    f:CopyFontObject(base)
+    f:SetFont(path, size or 12, flags or "")
+    fontCopies[key] = f
+  end
+  return fontCopies[key]
 end
 
 function S.Text(parent, size, col, layer)
@@ -853,10 +871,29 @@ function S.Dropdown(parent, options, width, getValue, onSelect)
 
   local menu, catcher, rows
 
+  -- o.font : fichier de police propre à l'option (nom d'une langue écrit
+  -- dans son alphabet). Thème Forever : le bouton du jeu change d'objet
+  -- police au survol, on remplace donc ses objets police.
+  local baseNormal = S.FOREVER and b:GetNormalFontObject()
+  local baseHighlight = S.FOREVER and b:GetHighlightFontObject()
+  local function setLabelFont(path)
+    if S.FOREVER then
+      if not (baseNormal and baseHighlight) then return end
+      b:SetNormalFontObject(path and S.FontWithFile(baseNormal, path) or baseNormal)
+      b:SetHighlightFontObject(path and S.FontWithFile(baseHighlight, path) or baseHighlight)
+    else
+      b.text:SetFontObject(path and S.FontWithFile(S.Font(12), path) or S.Font(12))
+      b.text:SetTextColor(color(C.text))
+    end
+  end
+
   local function refreshLabel()
     local v = getValue()
     for _, o in ipairs(options) do
-      if o.value == v then b.text:SetText(o.label) end
+      if o.value == v then
+        setLabelFont(o.font)
+        if S.FOREVER then b:SetText(o.label) else b.text:SetText(o.label) end
+      end
     end
   end
 
@@ -922,6 +959,7 @@ function S.Dropdown(parent, options, width, getValue, onSelect)
       row.mark:SetTexture(MEDIA .. "Disc")
       row.mark:SetVertexColor(color(C.title))
       row.text = S.Text(row, 12)
+      if o.font then row.text:SetFontObject(S.FontWithFile(S.Font(12), o.font)) end
       row.text:SetPoint("LEFT", 19, 0)
       row.text:SetText(o.label)
       row:SetScript("OnClick", function()

@@ -39,22 +39,13 @@ local panel
 local switches = {}
 local languageSelector, confirm, scoreValue, scoreSub
 
--- Les libellés « English » / « Français » restent dans leur propre langue.
-local LANGUAGES = {
-  { value = "auto", label = "Automatic" },
-  { value = "enUS", label = "English" },
-  { value = "frFR", label = "Français" },
-}
-
 -- Les textes déjà affichés ne changent qu'au rechargement de l'interface :
--- la langue n'est enregistrée qu'une fois le rechargement accepté.
+-- la langue n'est enregistrée qu'une fois le rechargement accepté (le menu
+-- garde l'ancienne langue tant que rien n'est enregistré).
 local function SelectLanguage(value)
-  languageSelector:SetValue(value, true)
   confirm:Ask(L["The interface will reload to apply the language."], function()
     NS.DB().language = value
     ReloadUI()
-  end, function()
-    languageSelector:SetValue(NS.DB().language or "auto", true)
   end)
 end
 
@@ -100,11 +91,13 @@ local function CreateLanguageRow(parent, y)
   label:SetPoint("TOPLEFT", 14, -y - 13)
   label:SetText(L["Language"])
 
-  local choices = {}
-  for i, choice in ipairs(LANGUAGES) do
-    choices[i] = { value = choice.value, label = L[choice.label] }
+  -- Automatique + chaque langue écrite dans sa langue et son alphabet.
+  local choices = { { value = "auto", label = L["Automatic"] } }
+  for _, lang in ipairs(NS.LANGUAGES) do
+    choices[#choices + 1] = { value = lang[1], label = lang[2], font = NS.FontPath(lang[1]) }
   end
-  languageSelector = S.Segmented(parent, choices, 84, SelectLanguage)
+  languageSelector = S.Dropdown(parent, choices, 140,
+    function() return NS.DB().language or "auto" end, SelectLanguage)
   languageSelector:SetPoint("TOPRIGHT", -14, -y - 8)
 end
 
@@ -239,7 +232,7 @@ function NS.UpdateOptionsPanel()
   for key, switch in pairs(switches) do
     switch:SetOn(db[key], true)
   end
-  languageSelector:SetValue(db.language or "auto", true)
+  languageSelector.Refresh()
 
   local entry = NS.GetPlayerEntry()
   if entry.score > 0 then
@@ -326,12 +319,36 @@ function NS.UpdateMinimap()
   button:Show()
 end
 
+-- =========================================================
+-- MENU DES ADDONS DU JEU
+-- =========================================================
+-- Entrée dans le menu natif des addons (bouton en haut à droite de la
+-- minicarte), toujours présente, même si le bouton rond est masqué.
+local function AddToCompartment()
+  local compartment = AddonCompartmentFrame
+  if not (compartment and compartment.RegisterAddon) then return end
+  pcall(compartment.RegisterAddon, compartment, {
+    text = "GearScore (Forever)",
+    icon = ICON,
+    notCheckable = true,
+    func = function() NS.ToggleOptions() end,
+    funcOnEnter = function(menuButton)
+      GameTooltip:SetOwner(menuButton, "ANCHOR_LEFT")
+      GameTooltip:AddLine("GearScore (Forever)")
+      GameTooltip:AddLine(L["Click: options"], 1, 1, 1)
+      GameTooltip:Show()
+    end,
+    funcOnLeave = function() GameTooltip:Hide() end,
+  })
+end
+
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
 events:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 events:SetScript("OnEvent", function(_, event)
   if event == "PLAYER_LOGIN" then
     NS.UpdateMinimap()
+    AddToCompartment()
   else
     NS.UpdateOptionsPanel() -- le score du personnage a changé
   end

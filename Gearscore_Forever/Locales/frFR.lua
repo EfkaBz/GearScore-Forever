@@ -1,25 +1,7 @@
--- Locales.lua - GearScore (Forever)
--- Textes en anglais par défaut, traduits en français sur un client frFR.
--- NS.L["texte anglais"] renvoie la traduction, ou le texte anglais.
--- La langue se choisit dans les options (auto = langue du client) ; elle
--- est lue à chaque appel, donc valable dès que les variables sont chargées.
+-- frFR.lua - GearScore (Forever) : français
 
 local _, NS = ...
-
-local FR = {}
-
-function NS.GetLanguage()
-  local lang = GearscoreForeverDB and GearscoreForeverDB.language
-  if lang == "frFR" or lang == "enUS" then return lang end
-  return GetLocale() == "frFR" and "frFR" or "enUS"
-end
-
-NS.L = setmetatable({}, { __index = function(_, key)
-  if NS.GetLanguage() == "frFR" then return FR[key] or key end
-  return key
-end })
-
-local L = FR
+local L = NS.LOCALES.frFR
 
 -- Qualité du score
 L["Mythic"] = "Mythique"
@@ -132,3 +114,8 @@ L["Reload"] = "Recharger"
 L["Default"] = "Par défaut"
 L["The interface will reload to apply the theme."] = "L'interface va être rechargée pour appliquer le thème."
 L["Cancel"] = "Annuler"
+
+-- Alerte de nouvelle version
+L["a new version is available on CurseForge (v%s, you have v%s)."] = "une nouvelle version est disponible sur CurseForge (v%s, vous avez la v%s)."
+L["version %s - new version alert: %s"] = "version %s - alerte de nouvelle version : %s"
+L["  /gs version [on|off]  - version and new version alert"] = "  /gs version [on|off]  - version et alerte de nouvelle version"
