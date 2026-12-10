@@ -226,7 +226,9 @@ local function CreateLabels(root, prefix, gap)
       fs:SetJustifyH("RIGHT")
       fs:SetPoint("RIGHT", button, "LEFT", -gap, 0)
     else
-      fs:SetWidth(button:GetWidth())
+      -- largeur ajustée au texte dans Fill : un mot n'est jamais coupé
+      fs.gsfMinWidth = button:GetWidth()
+      fs:SetWidth(fs.gsfMinWidth)
       if fs.SetMaxLines then fs:SetMaxLines(4) end
       fs:SetJustifyH("CENTER")
       fs:SetPoint("BOTTOM", button, "TOP", 0, 2)
@@ -239,10 +241,27 @@ local function CreateLabels(root, prefix, gap)
   return next(labels) and labels or nil
 end
 
+-- Armes : le texte passe à la ligne entre les mots, mais la largeur est au
+-- moins celle du mot le plus long (« Crusader » dépasse la case et était
+-- tronqué en « Crus... »).
+local function FitWidth(fs, text)
+  local width = fs.gsfMinWidth
+  if text and text ~= "" then
+    fs:SetWidth(0)
+    for word in text:gmatch("%S+") do
+      fs:SetText(word)
+      local w = (fs.GetUnboundedStringWidth and fs:GetUnboundedStringWidth()) or fs:GetStringWidth()
+      if w + 2 > width then width = math.ceil(w + 2) end
+    end
+  end
+  fs:SetWidth(width)
+end
+
 local function Fill(labels, unit)
   local show = NS.DB().showEnchants and unit
   for slotID, fs in pairs(labels) do
     local text = show and GetEnchantText(GetInventoryItemLink(unit, slotID))
+    if fs.gsfMinWidth then FitWidth(fs, text) end
     fs:SetText(text or "")
   end
 end
