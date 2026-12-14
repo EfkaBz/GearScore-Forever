@@ -186,6 +186,7 @@ local function GetEnchantText(link)
   if #plainLines > 0 and GetInfo and GetInfo(link) then cache[link] = "" end
   return nil
 end
+NS.GetEnchantText = GetEnchantText
 
 -- =========================================================
 -- AFFICHAGE

@@ -14,8 +14,11 @@ local ICON = "Interface\\AddOns\\Gearscore_Forever\\Media\\icon.tga"
 local WIDTH = 424
 local HEADER_H, FOOTER_H, PADDING, GAP = 62, 30, 14, 8
 local ROW_H = 40
+local ENCHANT_W = 372 -- colonne de gauche : contrôle des enchantements
 
 local SECTIONS = {
+  { label = "Enchant check", enchantCheck = true, options = {} },
+  { label = "Group enchants", raidEnchants = true, options = {} },
   { label = "Tooltips", options = {
     { "item",    "Score of the item under the mouse" },
     { "itemilvl", "Item level of the item under the mouse" },
@@ -168,7 +171,7 @@ local function CreatePanel()
   local db = NS.DB()
   S.ApplyTheme(db.theme) -- avant toute création (changer de thème recharge l'interface)
 
-  local f = S.Window("GearscoreForeverOptions", WIDTH, 400,
+  local f = S.Window("GearscoreForeverOptions", WIDTH + ENCHANT_W + GAP, 400,
     "GearScore Forever  |cffd0d0d0v" .. (NS.VERSION or "?") .. "|r", ICON)
   tinsert(UISpecialFrames, "GearscoreForeverOptions") -- Échap ferme la fenêtre
 
@@ -181,27 +184,41 @@ local function CreatePanel()
   local top = S.FOREVER and f.top + 10 or HEADER_H + 4
   local bottom = S.FOREVER and FOOTER_H + 10 or FOOTER_H
 
-  -- La fenêtre suit la hauteur des sections pendant qu'elles se replient.
-  local sections = {}
+  -- Deux colonnes : enchantements à gauche, options à droite. La fenêtre
+  -- suit la plus haute pendant que les sections se replient.
+  local sections, leftSections = {}, {}
   local function Relayout()
-    local total = top + bottom
-    for _, s in ipairs(sections) do total = total + s:GetHeight() + GAP end
-    f:SetHeight(total)
+    local right, left = 0, 0
+    for _, s in ipairs(sections) do right = right + s:GetHeight() + GAP end
+    for _, s in ipairs(leftSections) do left = left + s:GetHeight() + GAP end
+    f:SetHeight(top + bottom + math.max(left, right))
   end
+  local rightX = PADDING + ENCHANT_W + GAP
 
   local previous
-  for i, section in ipairs(SECTIONS) do
+  for _, section in ipairs(SECTIONS) do
     local key = section.label
     local bodyHeight = #section.options * ROW_H + 4 + (section.language and ROW_H or 0)
+    if section.enchantCheck then bodyHeight = NS.EnchantCheckHeight() end
+    if section.raidEnchants then bodyHeight = NS.RaidEnchantHeight() end
+    local leftColumn = section.enchantCheck or section.raidEnchants
     local s = S.Section(f, L[section.label], bodyHeight,
       function() return not NS.DB().collapsed[key] end,
       function(open) NS.DB().collapsed[key] = (not open) or nil end,
       Relayout)
-    if previous then
+    if leftColumn then
+      local above = leftSections[#leftSections]
+      if above then
+        s:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -GAP)
+      else
+        s:SetPoint("TOPLEFT", PADDING, -top)
+      end
+      s:SetWidth(ENCHANT_W)
+    elseif previous then
       s:SetPoint("TOPLEFT", previous, "BOTTOMLEFT", 0, -GAP)
       s:SetPoint("TOPRIGHT", previous, "BOTTOMRIGHT", 0, -GAP)
     else
-      s:SetPoint("TOPLEFT", PADDING, -top)
+      s:SetPoint("TOPLEFT", rightX, -top)
       s:SetPoint("TOPRIGHT", -PADDING, -top)
     end
 
@@ -211,9 +228,15 @@ local function CreatePanel()
       y = y + ROW_H
     end
     if section.language then CreateLanguageRow(s.body, y) end
+    if section.enchantCheck then NS.BuildEnchantCheck(s, Relayout) end
+    if section.raidEnchants then NS.BuildRaidEnchants(s, Relayout) end
 
-    sections[i] = s
-    previous = s
+    if leftColumn then
+      leftSections[#leftSections + 1] = s
+    else
+      sections[#sections + 1] = s
+      previous = s
+    end
   end
   Relayout()
 
@@ -233,6 +256,8 @@ function NS.UpdateOptionsPanel()
     switch:SetOn(db[key], true)
   end
   languageSelector.Refresh()
+  NS.UpdateEnchantCheck()
+  NS.UpdateRaidEnchants()
 
   local entry = NS.GetPlayerEntry()
   if entry.score > 0 then

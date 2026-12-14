@@ -123,3 +123,32 @@ L["  /gs version [on|off]  - version and new version alert"] = "  /gs version [o
 -- Page dans les options du jeu
 L["All settings are in the addon window. You can also open it with /gs config."] = "所有設定都在插件視窗中。也可以輸入 /gs config 開啟。"
 L["Open options"] = "開啟設定"
+
+-- Contrôle des enchantements
+L["Enchant check"] = "附魔檢查"
+L["Head"] = "頭部"
+L["Neck"] = "頸部"
+L["Back"] = "背部"
+L["Chest"] = "胸部"
+L["Wrist"] = "手腕"
+L["Hands"] = "手"
+L["Legs"] = "腿部"
+L["Feet"] = "腳"
+L["Main Hand"] = "主手"
+L["Off Hand"] = "副手"
+L["Ranged"] = "遠程"
+L["None"] = "無"
+L["Missing enchant"] = "缺少附魔"
+L["Not the BiS enchant"] = "不是最佳附魔"
+L["BiS enchant"] = "最佳附魔"
+L["BiS for this slot:"] = "此部位的最佳附魔："
+L["No enchantable item equipped."] = "沒有裝備可附魔的物品。"
+L["%s  ·  %s BiS enchants"] = "%s  ·  最佳附魔 %s"
+L["(no talents)"] = "（無天賦）"
+
+-- Enchantements du groupe
+L["Group enchants"] = "團隊附魔"
+L["Not inspected"] = "未觀察"
+L["%d missing"] = "缺少 %d"
+L["%d players  ·  %d inspected  ·  %d all BiS"] = "%d 名玩家  ·  已觀察 %d  ·  全部最佳 %d"
+L["Not inspected yet: stay in range of this player."] = "尚未觀察：請待在該玩家附近。"

@@ -731,6 +731,38 @@ function NS.GetTalentSummary(guid)
   return data.trees[best].name, table.concat(parts, "/"), r, g, b
 end
 
+-- Spécialisation du joueur pour le contrôle des enchantements : classe,
+-- numéro de l'arbre principal (1 à 3, de gauche à droite) et son nom traduit.
+-- Sans point de talent : classe seule (l'arbre est alors nil).
+function NS.GetPlayerSpec()
+  local _, class = UnitClass("player")
+  class = NS.Safe(class)
+  local data = Snapshot("player", NS.GUID("player"), PlayerConfigID())
+  if not data or not data.total or data.total <= 0 or #data.trees == 0 then return class end
+  local best = 1
+  for i, t in ipairs(data.trees) do
+    if t.points > data.trees[best].points then best = i end
+  end
+  return class, best, data.trees[best].name
+end
+
+-- Même chose pour un joueur inspecté (talents relus à l'inspection).
+function NS.GetSpecByGUID(guid)
+  local data = guid and talentCache[guid]
+  if not data or not data.total or data.total <= 0 or #data.trees == 0 then return nil end
+  local best = 1
+  for i, t in ipairs(data.trees) do
+    if t.points > data.trees[best].points then best = i end
+  end
+  return best, data.trees[best].name
+end
+
+-- Nom traduit d'un arbre (1 à 3) d'une classe.
+function NS.GetTreeName(class, index)
+  local names = TREE_NAMES[class or ""]
+  return names and names[index] and L[names[index]] or nil
+end
+
 function NS.CaptureTalents(guid, unit)
   for _, delay in ipairs(READ_DELAYS) do
     if delay == 0 then

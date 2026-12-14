@@ -567,6 +567,14 @@ function S.Section(parent, text, bodyHeight, isOpen, setOpen, onStep)
   end
   apply(shown)
 
+  -- contenu de hauteur variable (contrôle des enchantements) : l'appelant
+  -- remet ensuite la fenêtre en page
+  function s:SetBodyHeight(h)
+    if h == bodyHeight then return end
+    bodyHeight = h
+    apply(shown)
+  end
+
   header:SetScript("OnClick", function()
     local open = not isOpen()
     setOpen(open)

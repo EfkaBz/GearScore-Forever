@@ -123,3 +123,32 @@ L["  /gs version [on|off]  - version and new version alert"] = "  /gs version [o
 -- Page dans les options du jeu
 L["All settings are in the addon window. You can also open it with /gs config."] = "Todas as configurações estão na janela do addon. Você também pode abri-la com /gs config."
 L["Open options"] = "Abrir opções"
+
+-- Contrôle des enchantements
+L["Enchant check"] = "Verificação de encantamentos"
+L["Head"] = "Cabeça"
+L["Neck"] = "Pescoço"
+L["Back"] = "Costas"
+L["Chest"] = "Torso"
+L["Wrist"] = "Pulsos"
+L["Hands"] = "Mãos"
+L["Legs"] = "Pernas"
+L["Feet"] = "Pés"
+L["Main Hand"] = "Mão principal"
+L["Off Hand"] = "Mão secundária"
+L["Ranged"] = "À distância"
+L["None"] = "Nenhum"
+L["Missing enchant"] = "Encantamento ausente"
+L["Not the BiS enchant"] = "Não é o encantamento BiS"
+L["BiS enchant"] = "Encantamento BiS"
+L["BiS for this slot:"] = "BiS para este espaço:"
+L["No enchantable item equipped."] = "Nenhum item encantável equipado."
+L["%s  ·  %s BiS enchants"] = "%s  ·  %s encantamentos BiS"
+L["(no talents)"] = "(sem talentos)"
+
+-- Enchantements du groupe
+L["Group enchants"] = "Encantamentos do grupo"
+L["Not inspected"] = "Não inspecionado"
+L["%d missing"] = "%d faltando"
+L["%d players  ·  %d inspected  ·  %d all BiS"] = "%d jogadores  ·  %d inspecionados  ·  %d tudo BiS"
+L["Not inspected yet: stay in range of this player."] = "Ainda não inspecionado: fique ao alcance deste jogador."

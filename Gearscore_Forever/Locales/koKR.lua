@@ -123,3 +123,32 @@ L["  /gs version [on|off]  - version and new version alert"] = "  /gs version [o
 -- Page dans les options du jeu
 L["All settings are in the addon window. You can also open it with /gs config."] = "모든 설정은 애드온 창에 있습니다. /gs config 로도 열 수 있습니다."
 L["Open options"] = "설정 열기"
+
+-- Contrôle des enchantements
+L["Enchant check"] = "마법부여 점검"
+L["Head"] = "머리"
+L["Neck"] = "목"
+L["Back"] = "등"
+L["Chest"] = "가슴"
+L["Wrist"] = "손목"
+L["Hands"] = "손"
+L["Legs"] = "다리"
+L["Feet"] = "발"
+L["Main Hand"] = "주장비"
+L["Off Hand"] = "보조장비"
+L["Ranged"] = "원거리"
+L["None"] = "없음"
+L["Missing enchant"] = "마법부여 없음"
+L["Not the BiS enchant"] = "BiS 마법부여 아님"
+L["BiS enchant"] = "BiS 마법부여"
+L["BiS for this slot:"] = "이 칸의 BiS:"
+L["No enchantable item equipped."] = "마법부여할 수 있는 장착 아이템이 없습니다."
+L["%s  ·  %s BiS enchants"] = "%s  ·  BiS 마법부여 %s"
+L["(no talents)"] = "(특성 없음)"
+
+-- Enchantements du groupe
+L["Group enchants"] = "파티 마법부여"
+L["Not inspected"] = "살펴보지 않음"
+L["%d missing"] = "%d개 없음"
+L["%d players  ·  %d inspected  ·  %d all BiS"] = "플레이어 %d명  ·  살펴봄 %d  ·  모두 BiS %d"
+L["Not inspected yet: stay in range of this player."] = "아직 살펴보지 않음: 이 플레이어 근처에 머무르세요."

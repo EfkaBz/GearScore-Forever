@@ -123,3 +123,32 @@ L["  /gs version [on|off]  - version and new version alert"] = "  /gs version [o
 -- Page dans les options du jeu
 L["All settings are in the addon window. You can also open it with /gs config."] = "Все настройки находятся в окне аддона. Его также можно открыть командой /gs config."
 L["Open options"] = "Открыть настройки"
+
+-- Contrôle des enchantements
+L["Enchant check"] = "Проверка чар"
+L["Head"] = "Голова"
+L["Neck"] = "Шея"
+L["Back"] = "Спина"
+L["Chest"] = "Грудь"
+L["Wrist"] = "Запястья"
+L["Hands"] = "Кисти рук"
+L["Legs"] = "Ноги"
+L["Feet"] = "Ступни"
+L["Main Hand"] = "Правая рука"
+L["Off Hand"] = "Левая рука"
+L["Ranged"] = "Дальний бой"
+L["None"] = "Нет"
+L["Missing enchant"] = "Нет чар"
+L["Not the BiS enchant"] = "Не лучшие (BiS) чары"
+L["BiS enchant"] = "Лучшие (BiS) чары"
+L["BiS for this slot:"] = "BiS для этой ячейки:"
+L["No enchantable item equipped."] = "Нет надетых предметов, которые можно зачаровать."
+L["%s  ·  %s BiS enchants"] = "%s  ·  %s BiS-чар"
+L["(no talents)"] = "(нет талантов)"
+
+-- Enchantements du groupe
+L["Group enchants"] = "Чары группы"
+L["Not inspected"] = "Не осмотрен"
+L["%d missing"] = "нет: %d"
+L["%d players  ·  %d inspected  ·  %d all BiS"] = "Игроков: %d  ·  осмотрено: %d  ·  всё BiS: %d"
+L["Not inspected yet: stay in range of this player."] = "Ещё не осмотрен: оставайтесь рядом с этим игроком."

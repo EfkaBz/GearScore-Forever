@@ -5,6 +5,9 @@ local _, NS = ...
 
 -- NS.cache[guid] = { score, ilvl, name, class, time }
 NS.cache = {}
+-- NS.gearCache[guid] = { links = { [case] = lien }, name, class, time } :
+-- l'équipement relevé à l'inspection (contrôle des enchantements du raid)
+NS.gearCache = {}
 
 local CACHE_TTL = 300        -- secondes avant de réinspecter un joueur
 local THROTTLE = 1.5         -- délai minimal entre deux NotifyInspect
@@ -100,6 +103,9 @@ local function Finish(guid, unit, attempt)
   local entry = { score = score, ilvl = ilvl, name = UnitName(unit), class = class, time = GetTime() }
   if score > 0 then
     NS.cache[guid] = entry
+    local links = {}
+    for slot = 1, 18 do links[slot] = GetInventoryItemLink(unit, slot) end
+    NS.gearCache[guid] = { links = links, name = entry.name, class = class, time = entry.time }
   end
 
   if isPending then
