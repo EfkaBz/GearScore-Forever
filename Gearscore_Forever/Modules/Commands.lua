@@ -10,6 +10,7 @@ local OPTIONS = {
   player   = { key = "showUnitTooltip", label = "GearScore in player tooltips" },
   ilvl     = { key = "showItemLevel",   label = "Average item level" },
   spec     = { key = "showTalentTooltip", label = "Talent spec in player tooltips" },
+  tot      = { key = "showTargetTooltip", label = "Target of players in their tooltips" },
   auto     = { key = "autoInspect",     label = "Auto-inspect on mouseover" },
   sheet    = { key = "showPaperDoll",   label = "GearScore on character sheet" },
   inspect  = { key = "showInspect",     label = "GearScore on inspect window" },
@@ -17,7 +18,7 @@ local OPTIONS = {
   talentbutton = { key = "showTalentButton", label = "Talents button on inspect window" },
   minimap  = { key = "showMinimap",     label = "Minimap button" },
 }
-local OPTION_ORDER = { "item", "itemilvl", "player", "ilvl", "spec", "auto", "sheet", "inspect", "enchants", "talentbutton", "minimap" }
+local OPTION_ORDER = { "item", "itemilvl", "player", "ilvl", "spec", "tot", "auto", "sheet", "inspect", "enchants", "talentbutton", "minimap" }
 NS.OPTIONS, NS.OPTION_ORDER = OPTIONS, OPTION_ORDER
 -- Former French command names, kept as aliases.
 local ALIASES = { joueur = "player", fiche = "sheet", cible = "target", groupe = "group" }

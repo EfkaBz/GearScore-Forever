@@ -13,7 +13,7 @@ local ADDON_NAME, NS = ...
 
 NS.ADDON_NAME = ADDON_NAME
 NS.VERSION = (C_AddOns and C_AddOns.GetAddOnMetadata
-  and C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version")) or "1.5.0"
+  and C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version")) or "1.6.0"
 
 -- =========================================================
 -- 1. BASE DE DONNÉES (SavedVariables)
@@ -26,6 +26,7 @@ local DB_DEFAULTS = {
   showUnitTooltip = true,   -- GearScore des joueurs survolés
   showItemLevel = true,     -- niveau d'objet moyen à côté du GearScore
   showTalentTooltip = true, -- arbre principal et points (Feu 0/48/3) des joueurs survolés
+  showTargetTooltip = true, -- cible des joueurs survolés (Target : Vous / Nom)
   autoInspect = true,       -- inspection automatique des joueurs survolés
   showPaperDoll = true,     -- GearScore sur la fiche de personnage
   showInspect = true,       -- GearScore sur la fenêtre d'inspection

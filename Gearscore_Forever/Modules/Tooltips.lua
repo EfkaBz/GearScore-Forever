@@ -1,5 +1,5 @@
 -- Tooltips.lua - GearScore (Forever)
--- GearScore dans les infobulles des objets et des joueurs.
+-- GearScore dans les infobulles des objets et des joueurs, et cible des joueurs survolés.
 
 local _, NS = ...
 
@@ -64,14 +64,95 @@ local function TooltipUnit(tooltip)
   return NS.Safe(unit)
 end
 
+-- =========================================================
+-- 3. CIBLE DU JOUEUR SURVOLÉ (« Target : Vous » / « Target : Nom »)
+-- =========================================================
+local function Call(fn, ...)
+  local ok, a, b = pcall(fn, ...)
+  if not ok then return nil end
+  return NS.Safe(a), NS.Safe(b)
+end
+
+-- Texte de la ligne, ou nil si le joueur ne cible rien.
+local function TargetText(unit)
+  local target = unit .. "target"
+  if not Call(UnitExists, target) then return nil end
+  local label = NS.L["Target"] .. " : "
+  if Call(UnitIsUnit, target, "player") then
+    return label .. NS.ColorText(NS.L["You"], 1, 0.25, 0.25)
+  end
+  local name = Call(UnitName, target)
+  if not name then return nil end
+  local r, g, b = 1, 1, 1
+  if Call(UnitIsPlayer, target) then
+    local _, class = Call(UnitClass, target)
+    local c = class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[class]
+    if c then r, g, b = c.r, c.g, c.b end
+  else
+    local reaction = Call(UnitReaction, target, "player")
+    local c = reaction and FACTION_BAR_COLORS and FACTION_BAR_COLORS[reaction]
+    if c then r, g, b = c.r, c.g, c.b end
+  end
+  return label .. NS.ColorText(name, r, g, b)
+end
+
+local targetWatcher = CreateFrame("Frame")
+targetWatcher:Hide()
+
+-- Ajoute la ligne, ou met à jour celle déjà affichée si la cible a changé.
+local function UpdateTargetLine(tooltip, unit)
+  local text = TargetText(unit)
+  local line = tooltip.gsfTargetLine and _G[tooltip:GetName() .. "TextLeft" .. tooltip.gsfTargetLine]
+  if line then
+    text = text or (NS.L["Target"] .. " : -")
+    if line:GetText() ~= text then
+      line:SetText(text)
+      tooltip:Show()
+    end
+  elseif text then
+    tooltip:AddLine(text, 1, 0.82, 0)
+    tooltip.gsfTargetLine = tooltip:NumLines()
+    tooltip:Show()
+  end
+end
+
+-- La cible du joueur survolé peut changer pendant l'affichage de l'infobulle.
+local elapsedSince = 0
+targetWatcher:SetScript("OnUpdate", function(self, elapsed)
+  elapsedSince = elapsedSince + elapsed
+  if elapsedSince < 0.2 then return end
+  elapsedSince = 0
+  local guid = GameTooltip.gsfTargetGuid
+  if not guid or not GameTooltip:IsShown() or not NS.DB().showTargetTooltip then
+    self:Hide()
+    return
+  end
+  local unit = TooltipUnit(GameTooltip)
+  if unit and NS.GUID(unit) == guid then
+    local ok, err = pcall(UpdateTargetLine, GameTooltip, unit)
+    if not ok and NS.debug then NS.Print(err) end
+  end
+end)
+
+local function AddTargetLine(tooltip, unit, guid)
+  if not NS.DB().showTargetTooltip or tooltip.gsfTargetGuid == guid then return end
+  tooltip.gsfTargetGuid = guid
+  UpdateTargetLine(tooltip, unit)
+  elapsedSince = 0
+  targetWatcher:Show()
+end
+
 local function OnUnitTooltip(tooltip)
-  if tooltip ~= GameTooltip or not NS.DB().showUnitTooltip then return end
+  if tooltip ~= GameTooltip then return end
   local unit = TooltipUnit(tooltip)
   if not unit then return end
   local ok, isPlayer = pcall(UnitIsPlayer, unit)
   if not ok or not NS.Safe(isPlayer) then return end
   local guid = NS.GUID(unit)
   if not guid then return end
+
+  AddTargetLine(tooltip, unit, guid)
+  if not NS.DB().showUnitTooltip then return end
 
   local entry
   if guid == NS.GUID("player") then
@@ -112,7 +193,10 @@ function NS.NotifyTalents(guid)
   end
 end
 
-GameTooltip:HookScript("OnTooltipCleared", function(self) self.gsfGuid = nil; self.gsfTalents = nil end)
+GameTooltip:HookScript("OnTooltipCleared", function(self)
+  self.gsfGuid = nil; self.gsfTalents = nil
+  self.gsfTargetGuid = nil; self.gsfTargetLine = nil
+end)
 
 local function SafeCall(fn)
   return function(tooltip, ...)

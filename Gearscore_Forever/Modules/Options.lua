@@ -25,6 +25,7 @@ local SECTIONS = {
     { "player",  "Score of players you mouse over" },
     { "ilvl",    "Average item level next to the score" },
     { "spec",    "Main talent tree and points per tree (Fire 0/48/3)" },
+    { "tot",     "Target of players you mouse over (Target: You)" },
     { "auto",    "Inspect players automatically on mouseover" },
   } },
   { label = "Character & inspect", options = {
