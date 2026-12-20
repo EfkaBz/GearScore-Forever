@@ -13,14 +13,21 @@ local ICON = "Interface\\AddOns\\Gearscore_Forever\\Media\\icon.tga"
 
 local WIDTH = 424
 local HEADER_H, FOOTER_H, PADDING, GAP = 62, 30, 14, 8
-local ROW_H = 40
-local ENCHANT_W = 372 -- colonne de gauche : contrôle des enchantements
+local ROW_H = 36
+local ENCHANT_W = 440 -- colonne de gauche : enchantements, groupe, historique
 
 local SECTIONS = {
   { label = "Enchant check", enchantCheck = true, options = {} },
-  { label = "Group enchants", raidEnchants = true, options = {} },
+  { label = "Group GearScore and enchants", raidEnchants = true, options = {} },
+  { label = "GearScore history", history = true, options = {} },
+  { label = "Players and groups", left = true, options = {
+    { "nearby",  "One by one, out of combat" },
+    { "lfg",     "Known scores of listed players" },
+    { "share",   "Sent to your guild, your group and addon users" },
+  } },
   { label = "Tooltips", options = {
     { "item",    "Score of the item under the mouse" },
+    { "diff",    "+12 GS compared with the item you wear" },
     { "itemilvl", "Item level of the item under the mouse" },
     { "player",  "Score of players you mouse over" },
     { "ilvl",    "Average item level next to the score" },
@@ -71,13 +78,13 @@ local function CreateRow(parent, name, desc, y)
   end)
   switch:SetPoint("RIGHT", -10, 0)
 
-  title:SetPoint("TOPLEFT", 10, -6)
+  title:SetPoint("TOPLEFT", 10, -4)
   title:SetPoint("RIGHT", switch, "LEFT", -10, 0)
   title:SetWordWrap(false)
   title:SetText(L[opt.label])
 
   local sub = S.Text(row, 11, "muted")
-  sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -3)
+  sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -2)
   sub:SetPoint("RIGHT", switch, "LEFT", -10, 0)
   sub:SetWordWrap(false)
   sub:SetText(L[desc] .. "  |cff5c6a7c/gs " .. name .. "|r")
@@ -92,7 +99,7 @@ end
 
 local function CreateLanguageRow(parent, y)
   local label = S.Text(parent, 13)
-  label:SetPoint("TOPLEFT", 14, -y - 13)
+  label:SetPoint("TOPLEFT", 14, -y - 11)
   label:SetText(L["Language"])
 
   -- Automatique + chaque langue écrite dans sa langue et son alphabet.
@@ -102,7 +109,7 @@ local function CreateLanguageRow(parent, y)
   end
   languageSelector = S.Dropdown(parent, choices, 140,
     function() return NS.DB().language or "auto" end, SelectLanguage)
-  languageSelector:SetPoint("TOPRIGHT", -14, -y - 8)
+  languageSelector:SetPoint("TOPRIGHT", -14, -y - 6)
 end
 
 -- Thème : l'interface de l'addon ou celle du jeu (Forever). Les fenêtres sont
@@ -193,6 +200,7 @@ local function CreatePanel()
     for _, s in ipairs(sections) do right = right + s:GetHeight() + GAP end
     for _, s in ipairs(leftSections) do left = left + s:GetHeight() + GAP end
     f:SetHeight(top + bottom + math.max(left, right))
+    S.FitScreen(f)
   end
   local rightX = PADDING + ENCHANT_W + GAP
 
@@ -202,7 +210,8 @@ local function CreatePanel()
     local bodyHeight = #section.options * ROW_H + 4 + (section.language and ROW_H or 0)
     if section.enchantCheck then bodyHeight = NS.EnchantCheckHeight() end
     if section.raidEnchants then bodyHeight = NS.RaidEnchantHeight() end
-    local leftColumn = section.enchantCheck or section.raidEnchants
+    if section.history then bodyHeight = NS.HistoryHeight() end
+    local leftColumn = section.enchantCheck or section.raidEnchants or section.history or section.left
     local s = S.Section(f, L[section.label], bodyHeight,
       function() return not NS.DB().collapsed[key] end,
       function(open) NS.DB().collapsed[key] = (not open) or nil end,
@@ -230,6 +239,7 @@ local function CreatePanel()
     end
     if section.language then CreateLanguageRow(s.body, y) end
     if section.enchantCheck then NS.BuildEnchantCheck(s, Relayout) end
+    if section.history then NS.BuildHistory(s) end
     if section.raidEnchants then NS.BuildRaidEnchants(s, Relayout) end
 
     if leftColumn then
@@ -244,7 +254,7 @@ local function CreatePanel()
   -- Pied : commandes utiles
   local hint = S.Text(f, 11, "dim")
   hint:SetPoint("BOTTOM", 0, S.FOREVER and 20 or 12)
-  hint:SetText("/gs   ·   /gs target   ·   /gs group   ·   /gs talents")
+  hint:SetText("/gs   ·   /gs target   ·   /gs group   ·   /gs announce   ·   /gs talents")
 
   f:HookScript("OnShow", function() NS.UpdateOptionsPanel() end)
   return f
