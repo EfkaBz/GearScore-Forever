@@ -13,7 +13,7 @@ local ADDON_NAME, NS = ...
 
 NS.ADDON_NAME = ADDON_NAME
 NS.VERSION = (C_AddOns and C_AddOns.GetAddOnMetadata
-  and C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version")) or "1.6.1"
+  and C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version")) or "1.6.2"
 
 -- =========================================================
 -- 1. BASE DE DONNÉES (SavedVariables)
