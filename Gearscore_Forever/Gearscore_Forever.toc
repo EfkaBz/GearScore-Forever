@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: GearScore (Forever)
 ## Author: Daeler
-## Version: 1.6.2
+## Version: 1.6.3
 ## Notes: GearScore façon Classic / TBC Classic pour World of Warcraft: Forever, avec les talents complets des joueurs inspectés
 ## SavedVariables: GearscoreForeverDB
 ## IconTexture: Interface\AddOns\Gearscore_Forever\Media\icon.tga
@@ -42,6 +42,5 @@ Modules\Talents.lua
 Modules\Version.lua
 Modules\GroupFinder.lua
 Modules\Nearby.lua
-Modules\History.lua
 Modules\Commands.lua
 Modules\Options.lua

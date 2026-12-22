@@ -14,12 +14,11 @@ local ICON = "Interface\\AddOns\\Gearscore_Forever\\Media\\icon.tga"
 local WIDTH = 424
 local HEADER_H, FOOTER_H, PADDING, GAP = 62, 30, 14, 8
 local ROW_H = 36
-local ENCHANT_W = 440 -- colonne de gauche : enchantements, groupe, historique
+local ENCHANT_W = 440 -- colonne de gauche : enchantements, groupe
 
 local SECTIONS = {
   { label = "Enchant check", enchantCheck = true, options = {} },
   { label = "Group GearScore and enchants", raidEnchants = true, folded = true, options = {} },
-  { label = "GearScore history", history = true, folded = true, options = {} },
   { label = "Tooltips", options = {
     { "item",    "Score of the item under the mouse" },
     { "diff",    "+12 GS compared with the item you wear" },
@@ -195,11 +194,17 @@ local function CreatePanel()
 
   -- Deux colonnes : enchantements à gauche, options à droite. La fenêtre
   -- suit la plus haute pendant que les sections se replient.
+  -- La section du groupe, ouverte, descend jusqu'au bas de celle de droite.
   local sections, leftSections = {}, {}
+  local groupSection
   local function Relayout()
     local right, left = 0, 0
     for _, s in ipairs(sections) do right = right + s:GetHeight() + GAP end
-    for _, s in ipairs(leftSections) do left = left + s:GetHeight() + GAP end
+    for _, s in ipairs(leftSections) do
+      if s ~= groupSection then left = left + s:GetHeight() + GAP end
+    end
+    NS.FitRaidEnchants(right - left - GAP)
+    left = left + groupSection:GetHeight() + GAP
     f:SetHeight(top + bottom + math.max(left, right))
     S.FitScreen(f)
   end
@@ -211,8 +216,7 @@ local function CreatePanel()
     local bodyHeight = #section.options * ROW_H + 4 + (section.language and ROW_H or 0)
     if section.enchantCheck then bodyHeight = NS.EnchantCheckHeight() end
     if section.raidEnchants then bodyHeight = NS.RaidEnchantHeight() end
-    if section.history then bodyHeight = NS.HistoryHeight() end
-    local leftColumn = section.enchantCheck or section.raidEnchants or section.history or section.left
+    local leftColumn = section.enchantCheck or section.raidEnchants or section.left
     local s = S.Section(f, L[section.label], bodyHeight,
       -- folded : replié tant que le joueur ne l'a pas ouvert (false = ouvert)
       function()
@@ -245,8 +249,10 @@ local function CreatePanel()
     end
     if section.language then CreateLanguageRow(s.body, y) end
     if section.enchantCheck then NS.BuildEnchantCheck(s, Relayout) end
-    if section.history then NS.BuildHistory(s) end
-    if section.raidEnchants then NS.BuildRaidEnchants(s, Relayout) end
+    if section.raidEnchants then
+      groupSection = s
+      NS.BuildRaidEnchants(s, Relayout)
+    end
 
     if leftColumn then
       leftSections[#leftSections + 1] = s

@@ -29,7 +29,6 @@ GearScore shows the score of items and players in their tooltips, on your charac
 - **Group Finder:** the known GearScore on each listing and for each member ("GS ?" when unknown).
 - **Saved and shared scores:** scores are kept between sessions, and shared with guild and group members who use the addon. You can turn sharing off.
 - **Nearby players:** inspected one by one, out of combat. You can turn this off.
-- **History:** a graph of your GearScore for each character.
 - **Options window:** switches for every feature, in collapsible sections, with your current score in the header.
 - **10 languages:** English, French, German, Spanish, Italian, Portuguese, Russian, Korean, Simplified and Traditional Chinese. The addon follows your game language, or you can pick one in the options.
 
@@ -74,7 +73,6 @@ GearScore affiche le score des objets et des joueurs dans leurs infobulles, sur 
 - **Recherche de groupe :** le GearScore connu sur chaque annonce et pour chaque membre (« GS ? » si inconnu).
 - **Scores gardés et partagés :** les scores restent d'une session à l'autre et sont partagés avec les membres de la guilde et du groupe qui ont l'addon. Le partage peut être désactivé.
 - **Joueurs proches :** inspectés un par un, hors combat. Vous pouvez le désactiver.
-- **Historique :** la courbe du GearScore de chaque personnage.
 - **Fenêtre d'options :** un interrupteur par fonctionnalité, en sections repliables, avec votre score actuel dans l'en-tête.
 - **10 langues :** anglais, français, allemand, espagnol, italien, portugais, russe, coréen, chinois simplifié et traditionnel. L'addon suit la langue du jeu, ou vous pouvez en choisir une dans les options.
 

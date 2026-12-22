@@ -513,6 +513,7 @@ end
 -- SECTION REPLIABLE
 -- =========================================================
 local SECTION_HEADER = 30
+S.SECTION_HEADER = SECTION_HEADER
 
 -- bodyHeight : hauteur du contenu. isOpen() / setOpen(bool) : état mémorisé.
 -- onStep() est appelé à chaque image de l'animation.

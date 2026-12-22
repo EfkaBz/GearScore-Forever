@@ -13,7 +13,7 @@ local ADDON_NAME, NS = ...
 
 NS.ADDON_NAME = ADDON_NAME
 NS.VERSION = (C_AddOns and C_AddOns.GetAddOnMetadata
-  and C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version")) or "1.6.2"
+  and C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version")) or "1.6.3"
 
 -- =========================================================
 -- 1. BASE DE DONNÉES (SavedVariables)
@@ -49,6 +49,7 @@ function NS.DB()
       GearscoreForeverDB[key] = default
     end
   end
+  GearscoreForeverDB.history = nil -- courbe retirée en 1.6.3 : ses relevés ne servent plus
   return GearscoreForeverDB
 end
 

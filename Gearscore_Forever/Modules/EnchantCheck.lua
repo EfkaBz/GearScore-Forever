@@ -458,7 +458,8 @@ end)
 -- Chaque ligne : nom, GearScore, iLvl, spécialisation, enchantements BiS / contrôlés et
 -- enchantements manquants ; le détail par case est dans l'infobulle.
 
-local MAX_VISIBLE = 14   -- lignes affichées (molette au-delà)
+local MIN_VISIBLE = 14   -- lignes possibles même si la colonne de droite est repliée
+local visible = MIN_VISIBLE -- lignes possibles dans la hauteur actuelle (molette au-delà)
 local GEAR_TTL = 300     -- secondes avant de réinspecter un membre
 local RAID_TOP = SUMMARY_H + 20 -- résumé puis titres des colonnes
 local TICK = 1           -- rafraîchissement et inspection suivante
@@ -468,7 +469,7 @@ local raidList, raidOffset = {}, 0
 local CreateScrollBar
 local announce -- bouton « Annoncer »
 local measure -- texte caché pour mesurer les noms et les spécialisations
-local scrollBar -- barre de défilement (raid de plus de MAX_VISIBLE joueurs)
+local scrollBar -- barre de défilement (plus de joueurs que de lignes)
 
 local function GroupUnits()
   local units = {}
@@ -727,12 +728,15 @@ local function LayoutColumns(scrollable)
 end
 
 local function FillRaidRows()
-  local scrollable = #raidList > MAX_VISIBLE
+  local scrollable = #raidList > visible
+  for i = #raidRows + 1, math.min(#raidList, visible) do
+    raidRows[i] = CreateMemberRow(raidSection.body, i)
+  end
   if scrollBar then scrollBar:Refresh() end
   LayoutColumns(scrollable)
   for i, row in ipairs(raidRows) do
     row.result:SetPoint("RIGHT", scrollable and -18 or -10, 0)
-    local m = raidList[i + raidOffset]
+    local m = i <= visible and raidList[i + raidOffset] or nil
     row.member = m
     row:SetShown(m ~= nil)
     if m then
@@ -771,7 +775,7 @@ CreateScrollBar = function(parent, scrollTo)
   local bar = CreateFrame("Button", nil, parent)
   bar:SetWidth(6)
   bar:SetPoint("TOPRIGHT", -8, -(RAID_TOP + 2))
-  bar:SetHeight(MAX_VISIBLE * ROW_H - 4)
+  bar:SetHeight(visible * ROW_H - 4)
 
   local track = bar:CreateTexture(nil, "ARTWORK", nil, 0)
   track:SetAllPoints()
@@ -794,11 +798,12 @@ CreateScrollBar = function(parent, scrollTo)
   local function Metrics()
     local total = math.max(1, #raidList)
     local h = bar:GetHeight()
-    local th = math.max(18, h * math.min(1, MAX_VISIBLE / total))
-    return h, th, math.max(0, total - MAX_VISIBLE)
+    local th = math.max(18, h * math.min(1, visible / total))
+    return h, th, math.max(0, total - visible)
   end
 
   function bar:Refresh()
+    self:SetHeight(visible * ROW_H - 4)
     local h, th, max = Metrics()
     self:SetShown(max > 0)
     thumb:SetHeight(th)
@@ -839,13 +844,29 @@ CreateScrollBar = function(parent, scrollTo)
 end
 
 function NS.RaidEnchantHeight()
-  return RaidHeight(math.min(#GroupUnits(), MAX_VISIBLE))
+  return RaidHeight(math.min(#GroupUnits(), MIN_VISIBLE))
+end
+
+local function ClampOffset()
+  raidOffset = math.max(0, math.min(raidOffset, #raidList - visible))
+end
+
+-- Étend la section jusqu'à height (en-tête compris), la place libre à côté de
+-- la colonne de droite, sans descendre sous la hauteur de MIN_VISIBLE lignes.
+function NS.FitRaidEnchants(height)
+  local body = math.max(height - S.SECTION_HEADER, RaidHeight(math.min(#raidList, MIN_VISIBLE)))
+  raidSection:SetBodyHeight(body)
+  local fits = math.max(MIN_VISIBLE, math.floor((body - RAID_TOP - 6) / ROW_H + 0.01))
+  if fits == visible then return end
+  visible = fits
+  ClampOffset()
+  FillRaidRows()
 end
 
 function NS.UpdateRaidEnchants()
   if not raidSection then return end
   raidList = BuildRaidList()
-  raidOffset = math.max(0, math.min(raidOffset, #raidList - MAX_VISIBLE))
+  ClampOffset()
 
   if #raidList == 0 then
     raidSummary:SetText(S.Hex(C.dim) .. L["You are not in a group."] .. "|r")
@@ -864,9 +885,7 @@ function NS.UpdateRaidEnchants()
   announce:SetShown(#raidList > 0)
   UpdateHeaders()
   FillRaidRows()
-
-  raidSection:SetBodyHeight(RaidHeight(math.min(#raidList, MAX_VISIBLE)))
-  if raidResize then raidResize() end
+  raidResize() -- hauteur de la section : NS.FitRaidEnchants
 end
 
 function NS.BuildRaidEnchants(s, relayout)
@@ -879,16 +898,15 @@ function NS.BuildRaidEnchants(s, relayout)
   raidSummary:SetWordWrap(false)
   measure = S.Text(s.body, 11)
   measure:Hide()
-  for i = 1, MAX_VISIBLE do raidRows[i] = CreateMemberRow(s.body, i) end
   CreateHeader(s.body, "name", L["Player"], "LEFT")
   CreateHeader(s.body, "gs", "GS", "RIGHT")
   CreateHeader(s.body, "ilvl", "iLvl", "RIGHT")
   CreateHeader(s.body, "spec", L["Spec"], "LEFT")
   CreateHeader(s.body, "enchants", L["Enchants"], "RIGHT")
 
-  -- molette et barre de défilement : raid de plus de MAX_VISIBLE joueurs
+  -- molette et barre de défilement : plus de joueurs que de lignes
   local function ScrollTo(offset)
-    local max = math.max(0, #raidList - MAX_VISIBLE)
+    local max = math.max(0, #raidList - visible)
     offset = math.max(0, math.min(max, math.floor(offset + 0.5)))
     if offset ~= raidOffset then
       raidOffset = offset
