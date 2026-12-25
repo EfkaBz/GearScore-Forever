@@ -343,8 +343,11 @@ local function ShowTooltip(button)
   if not n then return end
   GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
   local shownRank = math.max(1, n.rank)
-  local ok = GameTooltip.SetTraitEntry and pcall(GameTooltip.SetTraitEntry, GameTooltip, n.entryID, shownRank)
-  if not ok or GameTooltip:NumLines() == 0 then
+  -- Les données d'un talent ne contiennent pas son nom : comme le jeu, on pose
+  -- le titre puis on ajoute la description (SetTraitEntry effacerait le titre).
+  GameTooltip:SetText(n.name, 1, 1, 1)
+  local ok = GameTooltip.AppendInfo and pcall(GameTooltip.AppendInfo, GameTooltip, "GetTraitEntry", n.entryID, shownRank)
+  if not ok or GameTooltip:NumLines() <= 1 then
     if n.spellID and GameTooltip.SetSpellByID then
       pcall(GameTooltip.SetSpellByID, GameTooltip, n.spellID)
     end
